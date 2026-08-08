@@ -4,7 +4,9 @@ from abc import ABC, abstractmethod
 from dotenv import load_dotenv
 from google import genai
 
+
 load_dotenv()
+
 
 class BaseAgent(ABC):
 
@@ -17,8 +19,12 @@ class BaseAgent(ABC):
         self.client = genai.Client(api_key=api_key)
 
     def generate(self, prompt: str) -> str:
+        """
+        Generate a response using Gemini.
+        """
+
         response = self.client.models.generate_content(
-          model="gemini-3.5-flash",
+            model="gemini-3.5-flash",
             contents=prompt,
         )
 
@@ -27,8 +33,22 @@ class BaseAgent(ABC):
     @property
     @abstractmethod
     def name(self) -> str:
+        """
+        Unique name of the agent.
+        """
+        pass
+
+    @property
+    @abstractmethod
+    def capabilities(self) -> list[str]:
+        """
+        Capabilities supported by this agent.
+        """
         pass
 
     @abstractmethod
     def execute(self, task: str) -> dict:
+        """
+        Execute the task and return a JSON-compatible result.
+        """
         pass
