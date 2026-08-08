@@ -1,4 +1,5 @@
-from app.agents.base_agent import BaseAgent
+from .base_agent import BaseAgent
+from .prompts import DOCUMENTATION_PROMPT
 
 
 class DocumentationAgent(BaseAgent):
@@ -8,8 +9,18 @@ class DocumentationAgent(BaseAgent):
         return "documentation"
 
     def execute(self, task: str) -> dict:
+        prompt = DOCUMENTATION_PROMPT + task
 
-        return {
-            "agent": "Documentation Agent",
-            "result": f"Documentation created for {task}"
-        }
+        try:
+            result = self.generate(prompt)
+
+            return {
+                "agent": "Documentation Agent",
+                "result": result
+            }
+
+        except Exception as e:
+            return {
+                "agent": "Documentation Agent",
+                "result": f"Agent execution failed: {str(e)}"
+            }

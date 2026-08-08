@@ -1,4 +1,5 @@
-from app.agents.base_agent import BaseAgent
+from .base_agent import BaseAgent
+from .prompts import DESIGN_PROMPT
 
 
 class DesignAgent(BaseAgent):
@@ -8,8 +9,18 @@ class DesignAgent(BaseAgent):
         return "design"
 
     def execute(self, task: str) -> dict:
+        prompt = DESIGN_PROMPT + task
 
-        return {
-            "agent": "Design Agent",
-            "result": f"Design created for {task}"
-        }
+        try:
+            result = self.generate(prompt)
+
+            return {
+                "agent": "Design Agent",
+                "result": result
+            }
+
+        except Exception as e:
+            return {
+                "agent": "Design Agent",
+                "result": f"Agent execution failed: {str(e)}"
+            }
