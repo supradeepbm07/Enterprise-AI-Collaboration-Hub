@@ -1,13 +1,15 @@
-class DesignAgent:
+from app.agents.base_agent import BaseAgent
 
-    name = "design"
 
-    def execute(self, task):
+class DesignAgent(BaseAgent):
+
+    @property
+    def name(self) -> str:
+        return "design"
+
+    def execute(self, task: str) -> dict:
 
         return {
-
-            "agent":"Design Agent",
-
-            "result":f"Design created for {task}"
-
+            "agent": "Design Agent",
+            "result": f"Design created for {task}"
         }

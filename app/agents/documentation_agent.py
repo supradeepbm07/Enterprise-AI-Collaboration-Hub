@@ -1,13 +1,15 @@
-class DocumentationAgent:
+from app.agents.base_agent import BaseAgent
 
-    name = "documentation"
 
-    def execute(self, task):
+class DocumentationAgent(BaseAgent):
+
+    @property
+    def name(self) -> str:
+        return "documentation"
+
+    def execute(self, task: str) -> dict:
 
         return {
-
-            "agent":"Documentation Agent",
-
-            "result":f"Documentation created for {task}"
-
+            "agent": "Documentation Agent",
+            "result": f"Documentation created for {task}"
         }
