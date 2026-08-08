@@ -8,22 +8,39 @@ class CapabilityRegistry:
 
     def __init__(self):
 
-        self.workflows = {
+        # Register all available agents
+        self.agents = [
+            RequirementAgent(),
+            DesignAgent(),
+            TestingAgent(),
+            DocumentationAgent()
+        ]
 
-            "software_development":[
+    def get_all_agents(self):
+        """Return all registered agents."""
+        return self.agents
 
-                RequirementAgent(),
+    def get_agents_by_capabilities(self, required_capabilities: list[str]):
+        """
+        Return only the agents that provide at least
+        one of the required capabilities.
+        """
 
-                DesignAgent(),
+        selected_agents = []
 
-                TestingAgent(),
+        for agent in self.agents:
 
-                DocumentationAgent()
+            agent_capabilities = set(agent.capabilities)
 
-            ]
+            if agent_capabilities.intersection(required_capabilities):
+                selected_agents.append(agent)
 
+        return selected_agents
+
+    def get_agent_capabilities(self):
+        """Return the capabilities provided by every registered agent."""
+
+        return {
+            agent.name: agent.capabilities
+            for agent in self.agents
         }
-
-    def get_workflow(self, workflow_name):
-
-        return self.workflows.get(workflow_name, [])
